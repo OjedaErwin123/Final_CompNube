@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clinica-app
+  namespace: clinica
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: clinica-app
+  template:
+    metadata:
+      labels:
+        app: clinica-app
+    spec:
+      containers:
+        - name: clinica-app
+          image: proyecto-cloud-app:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: clinica-secret
+                  key: DATABASE_URL
+            - name: APP_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: clinica-config
+                  key: APP_NAME
+            - name: APP_VERSION
+              valueFrom:
+                configMapKeyRef:
+                  name: clinica-config
+                  key: APP_VERSION
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: clinica-app-svc
+  namespace: clinica
+spec:
+  selector:
+    app: clinica-app
+  ports:
+    - port: 80
+      targetPort: 8000
+  type: ClusterIP
