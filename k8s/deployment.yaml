@@ -15,8 +15,8 @@ spec:
     spec:
       containers:
         - name: clinica-app
-          image: proyecto-cloud-app:latest
-          imagePullPolicy: Never
+          image: ghcr.io/ojedaerwin123/clinica-app:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8000
           env:
