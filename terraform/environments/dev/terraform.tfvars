@@ -1,0 +1,5 @@
+aws_region   = "us-east-1"
+project_name = "clinica"
+environment  = "dev"
+key_name     = "vockey"
+db_password  = "aledrex"
