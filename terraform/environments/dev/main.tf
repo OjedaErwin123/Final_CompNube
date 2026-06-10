@@ -7,7 +7,7 @@ terraform {
   }
 
   backend "s3" {
-    bucket = "clinica-terraform-state"
+    bucket = "clinica-terraform-state-981572645518"
     key    = "dev/terraform.tfstate"
     region = "us-east-1"
   }
